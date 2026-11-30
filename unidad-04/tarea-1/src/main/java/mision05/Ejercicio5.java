@@ -2,8 +2,8 @@ package mision05;
 
 /**
  * Programa de prueba de la misión 5.
- * @author Alumno
- * @version 1.0
+ * @author Dhalsadev
+ * @version 1.0.0
  */
 public class Ejercicio5 {
     /**
@@ -12,8 +12,16 @@ public class Ejercicio5 {
      */
     public static void main(String[] args) {
         System.out.println("Misión 05: proyecto preparado");
-        // TODO: Crea los objetos con nombres descriptivos.
-        // TODO: Ejecuta las pruebas indicadas en el README.
-        // Elimina el mensaje inicial cuando hayas completado las pruebas.
+
+        PerfilJugador perfilJugador = new PerfilJugador("Shadow");
+
+        perfilJugador.subirNivel();
+        perfilJugador.ganarExperiencia(40);
+        perfilJugador.ganarExperiencia(60);
+        perfilJugador.subirNivel();
+        perfilJugador.ganarExperiencia(-10);
+        perfilJugador.mostrarPerfil();
+
+        System.out.println(perfilJugador);
     }
 }

@@ -23,8 +23,8 @@ public class Personaje {
      * Constructor de la clase
      *
      * @param nombre String nombre del personaje
-     * @param nivel  int nivel del persona
-     * @param vida   int vida del persona
+     * @param nivel int nivel del personaje
+     * @param vida int vida del personaje
      */
     public Personaje(String nombre, int nivel, int vida) {
         if (nombre == null || nombre.isBlank()) {

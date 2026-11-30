@@ -18,7 +18,12 @@ public class Espada {
      */
     public Espada() {}
 
-
+    /**
+     * Constructor de la clase
+     * @param nombre String con el nombre de la espada
+     * @param material String con el material de la espada
+     * @param danio int con el daño de la espada
+     */
     public Espada(String nombre, String material, int danio) {
 
         if (nombre == null || nombre.isBlank()) {
