@@ -1,9 +1,11 @@
 package mision02;
 
+import mision01.Personaje;
+
 /**
  * Programa de prueba de la misión 2.
- * @author Alumno
- * @version 1.0
+ * @author Dhalsadev
+ * @version 1.0.0
  */
 public class Ejercicio2 {
     /**
@@ -11,9 +13,12 @@ public class Ejercicio2 {
      * @param args argumentos de la línea de comandos
      */
     public static void main(String[] args) {
-        System.out.println("Misión 02: proyecto preparado");
-        // TODO: Crea los objetos con nombres descriptivos.
-        // TODO: Ejecuta las pruebas indicadas en el README.
-        // Elimina el mensaje inicial cuando hayas completado las pruebas.
+
+        Espada espada1 = new Espada("básica", "Madera", 10);
+        Espada espada2 = new Espada("guerrera", "Hierro",25);
+        Espada espada3 = new Espada("legendaria", "Diamante",50);
+        System.out.println(espada1);
+        System.out.println(espada2);
+        System.out.println(espada3);
     }
 }
