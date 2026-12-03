@@ -5,7 +5,12 @@ public final class Partida {
     }
 
     public static void main(String[] args) {
-        // TODO: Ejecuta las acciones del enunciado y muestra los resultados.
-        System.out.println("Misión 07 preparada");
+        EscudoRunico escudo = new EscudoRunico("Égida", 25);
+
+        System.out.println(escudo.bloquear());
+        System.out.println(escudo.bloquear());
+        System.out.println(escudo.recargar());
+        System.out.println(escudo.recargar());
+        System.out.println(escudo.recargar());
     }
 }
