@@ -12,14 +12,14 @@ class Mision1Test {
         assertTrue(java.lang.reflect.Modifier.isPrivate(Motor.class.getDeclaredField("velocidad").getModifiers()));
         assertEquals(int.class, Motor.class.getDeclaredField("velocidad").getType());
         assertTrue(java.lang.reflect.Modifier.isFinal(Motor.class.getDeclaredField("identificador").getModifiers()));
-        assertTrue(java.lang.reflect.Modifier.isPublic(Kart.class.getModifiers()));
-        assertTrue(java.lang.reflect.Modifier.isPrivate(Kart.class.getDeclaredField("identificador").getModifiers()));
-        assertEquals(String.class, Kart.class.getDeclaredField("identificador").getType());
-        assertTrue(java.lang.reflect.Modifier.isPrivate(Kart.class.getDeclaredField("nombre").getModifiers()));
-        assertEquals(String.class, Kart.class.getDeclaredField("nombre").getType());
-        assertTrue(java.lang.reflect.Modifier.isPrivate(Kart.class.getDeclaredField("motor").getModifiers()));
-        assertEquals(Motor.class, Kart.class.getDeclaredField("motor").getType());
-        assertTrue(java.lang.reflect.Modifier.isFinal(Kart.class.getDeclaredField("identificador").getModifiers()));
+        assertTrue(java.lang.reflect.Modifier.isPublic(Bateria.class.getModifiers()));
+        assertTrue(java.lang.reflect.Modifier.isPrivate(Bateria.class.getDeclaredField("identificador").getModifiers()));
+        assertEquals(String.class, Bateria.class.getDeclaredField("identificador").getType());
+        assertTrue(java.lang.reflect.Modifier.isPrivate(Bateria.class.getDeclaredField("nombre").getModifiers()));
+        assertEquals(String.class, Bateria.class.getDeclaredField("nombre").getType());
+        assertTrue(java.lang.reflect.Modifier.isPrivate(Bateria.class.getDeclaredField("motor").getModifiers()));
+        assertEquals(Motor.class, Bateria.class.getDeclaredField("motor").getType());
+        assertTrue(java.lang.reflect.Modifier.isFinal(Bateria.class.getDeclaredField("identificador").getModifiers()));
         var metodoPrincipal = Mision1.class.getMethod("main", String[].class);
         assertTrue(java.lang.reflect.Modifier.isStatic(metodoPrincipal.getModifiers()));
         assertEquals(void.class, metodoPrincipal.getReturnType());
@@ -31,7 +31,7 @@ class Mision1Test {
         assertFalse(motor1.getIdentificador().isBlank());
         assertNotEquals(motor1.getIdentificador(), motor2.getIdentificador());
         assertEquals(80, motor1.getVelocidadMaxima());
-        assertEquals(0, motor1.getVelocidad()); } { Kart kart1 = new Kart(), kart2 = new Kart();
+        assertEquals(0, motor1.getVelocidad()); } { Bateria kart1 = new Bateria(), kart2 = new Bateria();
         assertNotNull(kart1.getIdentificador());
         assertFalse(kart1.getIdentificador().isBlank());
         assertNotEquals(kart1.getIdentificador(), kart2.getIdentificador());
@@ -44,16 +44,16 @@ class Mision1Test {
         { Motor motor = new Motor("X", 80, 0);
         assertEquals("X", motor.getIdentificador());
         assertEquals(80, motor.getVelocidadMaxima());
-        assertEquals(0, motor.getVelocidad()); } { Kart kart = new Kart("X", "Kart básico", new Motor());
+        assertEquals(0, motor.getVelocidad()); } { Bateria kart = new Bateria("X", "Kart básico", new Motor());
         assertEquals("X", kart.getIdentificador());
         assertEquals("Kart básico", kart.getNombre()); } 
     }
     @Test
     void validacionTest() throws Exception {
         assertThrows(IllegalArgumentException.class, ()->new Motor(" "));
-        assertThrows(IllegalArgumentException.class, ()->new Kart(" "));
-        assertThrows(IllegalArgumentException.class, ()->new Kart().setNombre(" "));
-        assertThrows(NullPointerException.class, ()->new Kart("X", "Kart básico", null)); 
+        assertThrows(IllegalArgumentException.class, ()->new Bateria(" "));
+        assertThrows(IllegalArgumentException.class, ()->new Bateria().setNombre(" "));
+        assertThrows(NullPointerException.class, ()->new Bateria("X", "Kart básico", null));
     }
     @Test
     void igualdadTest() throws Exception {
@@ -62,10 +62,10 @@ class Mision1Test {
         assertEquals(motor1.hashCode(), motor2.hashCode());
         assertNotEquals(motor1, new Motor("Y"));
         assertNotEquals(motor1, null);
-        assertTrue(motor1.toString().contains("X")); } { Kart kart1 = new Kart("X"), kart2 = new Kart("X");
+        assertTrue(motor1.toString().contains("X")); } { Bateria kart1 = new Bateria("X"), kart2 = new Bateria("X");
         assertEquals(kart1, kart2);
         assertEquals(kart1.hashCode(), kart2.hashCode());
-        assertNotEquals(kart1, new Kart("Y"));
+        assertNotEquals(kart1, new Bateria("Y"));
         assertNotEquals(kart1, null);
         assertTrue(kart1.toString().contains("X")); } 
     }
@@ -90,14 +90,14 @@ class Mision1Test {
     @Test
     void colaboracionTest() throws Exception {
         Motor motor = new Motor("M", 80, 0);
-        Kart kart = new Kart("K", "Rayo", motor);
+        Bateria kart = new Bateria("K", "Rayo", motor);
         assertSame(motor, kart.getMotor());
         kart.acelerar(30);
         assertEquals(30, motor.getVelocidad());
     }
     @Test
     void integracionTest() throws Exception {
-        Kart kart = new Kart();
+        Bateria kart = new Bateria();
         kart.acelerar(20);
         kart.frenar(5);
         assertEquals(15, kart.getMotor().getVelocidad());

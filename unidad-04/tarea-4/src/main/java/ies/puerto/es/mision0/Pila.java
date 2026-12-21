@@ -2,8 +2,8 @@ package ies.puerto.es.mision0;
 
 /**
  * Modelo de Pila.
- * @author Profesor
- * @version 1.0
+ * @author Dhalsadev
+ * @version 1.0.0
  */
 public class Pila {
     /** Capacidad inicial predeterminada. */
@@ -82,8 +82,12 @@ public class Pila {
         positivo(cantidad); energia+=Math.min(cantidad, capacidad-energia);
     }
 
-    private static void texto(String texto) { if (texto == null || texto.isBlank()) throw new IllegalArgumentException(); }
-    private static void positivo(int cantidad) { if (cantidad <= 0) throw new IllegalArgumentException(); }
+    private static void texto(String texto) {
+        if (texto == null || texto.isBlank()) throw new IllegalArgumentException();
+    }
+    private static void positivo(int cantidad) {
+        if (cantidad <= 0) throw new IllegalArgumentException();
+    }
 
     /**
      * Compara identificadores del mismo tipo.

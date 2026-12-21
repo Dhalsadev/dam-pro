@@ -304,7 +304,7 @@ El kart usa su motor para acelerar y frenar; la velocidad pertenece únicamente 
 
 #### Te ayudo a comprenderlo
 
-El objeto `Kart` coordina la acción **Acelerar** utilizando `Motor`. El estado se guarda en la clase responsable, no se duplica. Ejemplo: Velocidad 0 → 80.
+El objeto `Bateria` coordina la acción **Acelerar** utilizando `Motor`. El estado se guarda en la clase responsable, no se duplica. Ejemplo: Velocidad 0 → 80.
 
 ![Modelo de clases](assets/uml/mision1.svg)
 
