@@ -1,50 +1,76 @@
 package ies.puerto.es.reto5;
 
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Monedero {
+    private final String identificador;
+    private int saldo;
 
     // TODO: Implementar y documentar.
     public Monedero() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.saldo = 100;
     }
 
     // TODO: Implementar y documentar.
     public Monedero(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.saldo = 100;
     }
 
     // TODO: Implementar y documentar.
     public Monedero(String identificador, int saldo) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.saldo = saldo;
     }
 
     // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
     // TODO: Implementar y documentar.
     public int getSaldo() {
-        throw new UnsupportedOperationException("TODO");
+        return saldo;
     }
 
     // TODO: Implementar y documentar.
     public boolean gastar(int cantidad) {
-        throw new UnsupportedOperationException("TODO");
+        if (cantidad < 0) {
+            throw new IllegalArgumentException();
+        }
+        if (cantidad > saldo) {
+            return false;
+        }
+        this.saldo = saldo - cantidad;
+        return true;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Monedero monedero = (Monedero) object;
+        return Objects.equals(identificador, monedero.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Monedero{" +
+                "identificador='" + identificador + '\'' +
+                ", saldo=" + saldo +
+                '}';
     }
 }

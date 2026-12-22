@@ -1,5 +1,8 @@
 package ies.puerto.es.mision4;
 
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Cofre {
     private final String identificador;
@@ -8,56 +11,88 @@ public class Cofre {
 
     // TODO: Implementar y documentar.
     public Cofre() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.cerradura = new Cerradura();
+        this.tesoro = 50;
     }
 
     // TODO: Implementar y documentar.
     public Cofre(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.cerradura = new Cerradura();
+        this.tesoro = 50;
     }
 
     // TODO: Implementar y documentar.
     public Cofre(String identificador, Cerradura cerradura, int tesoro) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+
+        if (cerradura == null) {
+            throw new NullPointerException();
+        }
+
+        this.cerradura = cerradura;
+
+        if (tesoro < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.tesoro = tesoro;
     }
 
     // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
     // TODO: Implementar y documentar.
     public Cerradura getCerradura() {
-        throw new UnsupportedOperationException("TODO");
+        return cerradura;
     }
 
     // TODO: Implementar y documentar.
     public int getTesoro() {
-        throw new UnsupportedOperationException("TODO");
+        return tesoro;
     }
 
     // TODO: Implementar y documentar.
     public boolean abrir(String intento) {
-        throw new UnsupportedOperationException("TODO");
+        return cerradura.intentarAbrir(intento);
     }
 
     // TODO: Implementar y documentar.
     public int recoger() {
-        throw new UnsupportedOperationException("TODO");
+        int tesoroTemporal = tesoro;
+        if (!cerradura.getAbierta()) {
+            return 0;
+        }
+        this.tesoro = 0;
+        return tesoroTemporal;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Cofre cofre = (Cofre) object;
+        return Objects.equals(identificador, cofre.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Cofre{" +
+                "identificador='" + identificador + '\'' +
+                ", cerradura=" + cerradura +
+                ", tesoro=" + tesoro +
+                '}';
     }
 }

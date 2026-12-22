@@ -1,50 +1,89 @@
 package ies.puerto.es.reto6;
 
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Escudo {
+    private final String identificador;
+    private int resistencia;
 
     // TODO: Implementar y documentar.
     public Escudo() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.resistencia = 50;
     }
 
     // TODO: Implementar y documentar.
     public Escudo(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.resistencia = 50;
     }
 
     // TODO: Implementar y documentar.
     public Escudo(String identificador, int resistencia) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+
+        if (resistencia < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.resistencia = resistencia;
     }
 
-    // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
     public int getResistencia() {
-        throw new UnsupportedOperationException("TODO");
+        return resistencia;
+    }
+
+    public void setResistencia(int resistencia) {
+        if (resistencia < 0) {
+            throw new IllegalArgumentException();
+        }
+        this.resistencia = resistencia;
     }
 
     // TODO: Implementar y documentar.
     public int absorber(int impacto) {
-        throw new UnsupportedOperationException("TODO");
+        if (impacto <= 0) {
+            throw new IllegalArgumentException("El valor de impacto debe ser positivo");
+        }
+        if (resistencia >= impacto) {
+            resistencia -= impacto;
+            return 0;
+        }
+        impacto -= resistencia;
+        resistencia = 0;
+        return impacto;
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (otro == null || getClass() != otro.getClass()) {
+            return false;
+        }
+        Escudo otroEscudo = (Escudo) otro;
+        return this.identificador.equals(otroEscudo.getIdentificador());
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Escudo{" +
+                "identificador='" + identificador + '\'' +
+                ", resistencia=" + resistencia +
+                '}';
     }
 }

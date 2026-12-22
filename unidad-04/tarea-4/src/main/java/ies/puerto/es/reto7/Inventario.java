@@ -1,65 +1,139 @@
 package ies.puerto.es.reto7;
 
+import java.util.Arrays;
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Inventario {
+    private final String identificador;
+    private Objeto[] elementos;
 
     // TODO: Implementar y documentar.
     public Inventario() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.elementos = new Objeto[3];
     }
 
     // TODO: Implementar y documentar.
     public Inventario(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.elementos = new Objeto[3];
     }
 
     // TODO: Implementar y documentar.
     public Inventario(String identificador, Objeto[] elementos) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        for (int i = 0; i < elementos.length; i++) {
+            if (elementos [i] == null) {
+                continue;
+            }
+            for (int j = i + 1; j < elementos.length ; j++) {
+                if (elementos[i].equals(elementos[j])) {
+                    throw new IllegalArgumentException();
+                }
+            }
+        }
+        this.elementos = elementos.clone();
     }
 
     // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
     // TODO: Implementar y documentar.
     public Objeto[] getElementos() {
-        throw new UnsupportedOperationException("TODO");
+        return elementos.clone();
     }
 
     // TODO: Implementar y documentar.
     public boolean agregar(Objeto objeto) {
-        throw new UnsupportedOperationException("TODO");
+        if (objeto == null) {
+            throw new IllegalArgumentException();
+        }
+        for (int i = 0; i < elementos.length; i++) {
+            int contador = 0;
+            if (objeto.equals(elementos[i])){
+                return false;
+            }
+            if (elementos[i] == null) {
+                contador++;
+            }
+            if (contador == elementos.length) {
+                return false;
+            }
+        }
+        for (int i = 0; i < elementos.length; i++) {
+            if (elementos[i] == null) {
+                elementos[i] = objeto;
+                return true;
+            }
+        }
+        return false;
     }
 
     // TODO: Implementar y documentar.
     public Objeto buscar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        for (int i = 0; i < elementos.length; i++) {
+            if (Objects.equals(identificador, elementos[i].getIdentificador())) {
+                return elementos[i];
+            }
+        }
+        return null;
     }
 
     // TODO: Implementar y documentar.
     public boolean eliminar(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        for (int i = 0; i < elementos.length; i++) {
+            if (Objects.equals(identificador, elementos[i].getIdentificador())) {
+                elementos[i] = null;
+                return true;
+            }
+        }
+        return false;
     }
 
     // TODO: Implementar y documentar.
     public int contar() {
-        throw new UnsupportedOperationException("TODO");
+        int contador = 0;
+        for (int i = 0; i < elementos.length; i++) {
+            if (elementos[i] != null) {
+                contador++;
+            }
+        }
+        return contador;
     }
 
-    // TODO: Implementar y documentar.
-    public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        Inventario that = (Inventario) object;
+        return Objects.equals(identificador, that.identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Inventario{" +
+                "identificador='" + identificador + '\'' +
+                ", elementos=" + Arrays.toString(elementos) +
+                '}';
     }
 }

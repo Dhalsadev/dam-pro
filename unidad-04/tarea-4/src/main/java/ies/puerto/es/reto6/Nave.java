@@ -1,65 +1,119 @@
 package ies.puerto.es.reto6;
 
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Nave {
+    private final String identificador;
+    private int vida;
+    private final Arma arma;
+    private final Escudo escudo;
 
     // TODO: Implementar y documentar.
     public Nave() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.arma = new Arma();
+        this.escudo = new Escudo();
+        this.vida = 100;
     }
 
     // TODO: Implementar y documentar.
     public Nave(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.arma = new Arma();
+        this.escudo = new Escudo();
     }
 
     // TODO: Implementar y documentar.
     public Nave(String identificador, int vida, Arma arma, Escudo escudo) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+
+        if (arma == null) {
+            throw new NullPointerException();
+        }
+        this.arma = arma;
+
+        if (escudo == null) {
+            throw new NullPointerException();
+        }
+        this.escudo = escudo;
+
+        if(vida < 0 || vida > 100) {
+            throw new IllegalArgumentException();
+        }
+        this.vida = vida;
     }
 
-    // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
     public int getVida() {
-        throw new UnsupportedOperationException("TODO");
+        return vida;
     }
 
-    // TODO: Implementar y documentar.
+    public void setVida(int vida) {
+        this.vida = vida;
+    }
+
     public Arma getArma() {
-        throw new UnsupportedOperationException("TODO");
+        return arma;
     }
 
-    // TODO: Implementar y documentar.
     public Escudo getEscudo() {
-        throw new UnsupportedOperationException("TODO");
+        return escudo;
     }
 
     // TODO: Implementar y documentar.
     public int disparar() {
-        throw new UnsupportedOperationException("TODO");
+        if (vida == 0) {
+            return 0;
+        }
+        return arma.disparar();
     }
 
     // TODO: Implementar y documentar.
     public void recibirImpacto(int impacto) {
-        throw new UnsupportedOperationException("TODO");
+        if (impacto <= 0) {
+            throw new IllegalArgumentException("El valor de impacto debe ser positivo");
+        }
+        if (vida == 0) {
+            return;
+        }
+        vida -= escudo.absorber(impacto);
+        if (vida < 0) {
+            vida = 0;
+        }
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (otro == null || getClass() != otro.getClass()) {
+            return false;
+        }
+        Nave otroNave = (Nave) otro;
+        return this.identificador.equals(otroNave.getIdentificador());
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
-    // TODO: Implementar y documentar.
+    @Override
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Nave{" +
+                "identificador='" + identificador + '\'' +
+                ", vida=" + vida +
+                ", arma=" + arma +
+                ", escudo=" + escudo +
+                '}';
     }
 }

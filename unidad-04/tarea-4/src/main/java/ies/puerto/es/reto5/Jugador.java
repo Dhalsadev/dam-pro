@@ -1,60 +1,96 @@
 package ies.puerto.es.reto5;
 
+import java.util.Objects;
+import java.util.UUID;
+
 // TODO: Documenta esta clase con JavaDoc.
 public class Jugador {
+    private final String identificador;
+    private String nombre;
+    private final Monedero monedero;
 
     // TODO: Implementar y documentar.
     public Jugador() {
-        throw new UnsupportedOperationException("TODO");
+        this.identificador = UUID.randomUUID().toString();
+        this.monedero = new Monedero();
+        this.nombre = "Jugador";
     }
 
     // TODO: Implementar y documentar.
     public Jugador(String identificador) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+        this.nombre = "Jugador";
+        this.monedero = new Monedero();
     }
 
     // TODO: Implementar y documentar.
     public Jugador(String identificador, String nombre, Monedero monedero) {
-        throw new UnsupportedOperationException("TODO");
+        if (identificador == null || identificador.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.identificador = identificador;
+
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre;
+
+        if (monedero == null) {
+            throw new NullPointerException();
+        }
+        this.monedero = monedero;
     }
 
-    // TODO: Implementar y documentar.
     public String getIdentificador() {
-        throw new UnsupportedOperationException("TODO");
+        return identificador;
     }
 
-    // TODO: Implementar y documentar.
     public String getNombre() {
-        throw new UnsupportedOperationException("TODO");
+        return nombre;
     }
 
-    // TODO: Implementar y documentar.
-    public Monedero getMonedero() {
-        throw new UnsupportedOperationException("TODO");
-    }
-
-    // TODO: Implementar y documentar.
     public void setNombre(String nombre) {
-        throw new UnsupportedOperationException("TODO");
+        if (nombre == null || nombre.isBlank()) {
+            throw new IllegalArgumentException();
+        }
+        this.nombre = nombre;
+    }
+
+    public Monedero getMonedero() {
+        return monedero;
     }
 
     // TODO: Implementar y documentar.
     public boolean comprar(Producto producto) {
-        throw new UnsupportedOperationException("TODO");
+        if (producto == null) {
+            throw new NullPointerException();
+        }
+        return monedero.gastar(producto.getPrecio());
     }
 
     // TODO: Implementar y documentar.
     public boolean equals(Object otro) {
-        throw new UnsupportedOperationException("TODO");
+        if (otro == null || getClass() != otro.getClass()) {
+            return false;
+        }
+        Jugador otroJugador = (Jugador) otro;
+        return this.identificador.equals(otroJugador.getIdentificador());
     }
 
     // TODO: Implementar y documentar.
     public int hashCode() {
-        throw new UnsupportedOperationException("TODO");
+        return Objects.hashCode(identificador);
     }
 
     // TODO: Implementar y documentar.
     public String toString() {
-        throw new UnsupportedOperationException("TODO");
+        return "Jugador{" +
+                "identificador='" + identificador + '\'' +
+                ", nombre=" + nombre +
+                ", monedero=" + monedero +
+                '}';
     }
 }

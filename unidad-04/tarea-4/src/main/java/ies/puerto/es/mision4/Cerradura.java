@@ -23,6 +23,7 @@ public class Cerradura {
         }
         this.identificador = identificador;
         this.codigo = "0000";
+        this.abierta = false;
     }
 
     // TODO: Implementar y documentar.
@@ -31,37 +32,47 @@ public class Cerradura {
             throw new IllegalArgumentException();
         }
         this.identificador = identificador;
-        if (codigo == null || codigo.isBlank()) {
+        if (codigo.length() != 4) {
             throw new IllegalArgumentException();
         }
+        try {
+            Integer.valueOf(codigo);
+        } catch (Exception e) {
+            throw new IllegalArgumentException();
+        }
+
         this.codigo = codigo;
+
         this.abierta = abierta;
     }
 
+    // TODO: Implementar y documentar.
     public String getIdentificador() {
         return identificador;
     }
 
+    // TODO: Implementar y documentar.
     public String getCodigo() {
         return codigo;
     }
 
-    public boolean isAbierta() {
+    // TODO: Implementar y documentar.
+    public boolean getAbierta() {
         return abierta;
-    }
-
-    public void setAbierta(boolean abierta) {
-        this.abierta = abierta;
     }
 
     // TODO: Implementar y documentar.
     public boolean intentarAbrir(String intento) {
-        throw new UnsupportedOperationException("TODO");
+        if (Objects.equals(intento, codigo)) {
+            this.abierta = true;
+            return true;
+        }
+        return getAbierta();
     }
 
     // TODO: Implementar y documentar.
     public void cerrar() {
-        abierta = false;
+        this.abierta = false;
     }
 
     @Override
@@ -75,4 +86,14 @@ public class Cerradura {
     public int hashCode() {
         return Objects.hashCode(identificador);
     }
+
+    @Override
+    public String toString() {
+        return "Cerradura{" +
+                "identificador='" + identificador + '\'' +
+                ", codigo='" + codigo + '\'' +
+                ", abierta=" + abierta +
+                '}';
+    }
 }
+
